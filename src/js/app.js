@@ -481,6 +481,7 @@
     locationResults: [],
     locationQuery: "",
     locationSearching: false,
+    settingsTab: "appearance",
     settingsSaveChain: Promise.resolve(),
     lastWeatherAttemptAt: 0,
     lastMainDateKey: "",
@@ -502,8 +503,8 @@
       "view-calendar", "calendarTitle", "calPrev", "calToday", "calNext", "calendarWeekdays", "calendarGrid",
       "agendaEyebrow", "agendaDate", "agendaSub", "eventList", "eventForm", "eventTime", "eventTitle",
       "eventSubmit", "eventHint", "btnSettings", "toastRegion",
-      "view-settings", "settingsDone", "alwaysOnTopSwitch", "showSecondsSwitch", "showWorldClocksSwitch",
-      "showWeatherMetaSwitch", "showWeatherStatusSwitch", "accentPicker", "accentHex", "zoomOut", "zoomIn",
+      "view-settings", "settingsDone", "settingsSearch", "settingsEmpty", "alwaysOnTopSwitch", "showSecondsSwitch", "showWorldClocksSwitch",
+      "showWeatherMetaSwitch", "showWeatherStatusSwitch", "accentPicker", "accentHex", "zoomOut", "zoomIn", "zoomReset",
       "zoomValue", "locationCurrentLabel",
       "locationCurrentSub", "locationReset", "locationForm", "locationSearch", "locationSearchBtn",
       "locationMessage", "locationResults", "aboutLogo", "aboutVersion",
@@ -512,6 +513,8 @@
       els[id] = document.getElementById(id);
     });
     els.settingsRoot = document.getElementById("view-settings");
+    els.settingsTabs = $$(".settings-tab", els.settingsRoot);
+    els.settingsGroups = $$(".settings-group", els.settingsRoot);
     els.dockButtons = $$(".dock-btn[data-view-target]");
     els.views = $$(".view");
     els.dock = $(".dock");
@@ -1018,6 +1021,47 @@
     els.zoomValue.textContent = `${state.settings.zoom}%`;
     els.zoomOut.disabled = index <= 0;
     els.zoomIn.disabled = index < 0 || index >= ZOOM_LEVELS.length - 1;
+  }
+
+  function filterSettings() {
+    if (!els.settingsRoot) return;
+    const query = els.settingsSearch ? els.settingsSearch.value.trim().toLowerCase() : "";
+    let anyVisible = false;
+    els.settingsGroups.forEach((group) => {
+      const activeTab = group.dataset.settingsGroup === state.settingsTab;
+      let groupHasMatch = false;
+      $$("[data-row]", group).forEach((row) => {
+        if (!query) {
+          row.hidden = !activeTab;
+          if (activeTab) groupHasMatch = true;
+          return;
+        }
+        const haystack = `${row.textContent} ${row.dataset.keywords || ""}`.toLowerCase();
+        const match = haystack.includes(query);
+        row.hidden = !match;
+        if (match) groupHasMatch = true;
+      });
+      group.hidden = !groupHasMatch;
+      if (groupHasMatch) anyVisible = true;
+    });
+    if (els.settingsEmpty) els.settingsEmpty.hidden = anyVisible;
+  }
+
+  function activateSettingsTab(tab, options) {
+    if (!els.settingsTabs || !els.settingsTabs.length) return;
+    if (!els.settingsTabs.some((button) => button.dataset.settingsTab === tab)) return;
+    const clearSearch = !options || options.clearSearch !== false;
+    state.settingsTab = tab;
+    els.settingsTabs.forEach((button) => {
+      const active = button.dataset.settingsTab === tab;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-selected", active ? "true" : "false");
+      button.tabIndex = active ? 0 : -1;
+    });
+    if (clearSearch && els.settingsSearch && els.settingsSearch.value) {
+      els.settingsSearch.value = "";
+    }
+    filterSettings();
   }
 
   function handleSegmentChoice(group, button) {
@@ -2093,11 +2137,13 @@
 
   function openSettings(focusSearch) {
     if (!els.settingsRoot || state.onboarding) return;
+    if (focusSearch) state.settingsTab = "location";
     setView("settings");
     if (focusSearch) {
+      activateSettingsTab("location");
       window.requestAnimationFrame(() => {
-        const block = els.locationSearch.closest(".settings-block");
-        if (block) block.scrollIntoView({ block: "nearest" });
+        const group = els.locationSearch.closest(".settings-group");
+        if (group) group.scrollIntoView({ block: "nearest" });
         els.locationSearch.focus({ preventScroll: true });
       });
     }
@@ -2287,6 +2333,7 @@
       els.locationResults.innerHTML = "";
       setLocationMessage("", "");
       syncSettingsControls();
+      activateSettingsTab(state.settingsTab, { clearSearch: false });
     }
   }
 
@@ -2426,6 +2473,30 @@
 
     // Settings page controls
     els.settingsDone.addEventListener("click", () => setView(state.returnView || "weather"));
+    els.settingsTabs.forEach((button, index) => {
+      button.addEventListener("click", () => activateSettingsTab(button.dataset.settingsTab));
+      button.addEventListener("keydown", (event) => {
+        let next = -1;
+        if (event.key === "ArrowRight") next = (index + 1) % els.settingsTabs.length;
+        else if (event.key === "ArrowLeft") next = (index - 1 + els.settingsTabs.length) % els.settingsTabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = els.settingsTabs.length - 1;
+        if (next < 0) return;
+        event.preventDefault();
+        activateSettingsTab(els.settingsTabs[next].dataset.settingsTab);
+        els.settingsTabs[next].focus();
+      });
+    });
+    if (els.settingsSearch) {
+      els.settingsSearch.addEventListener("input", filterSettings);
+      els.settingsSearch.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && els.settingsSearch.value) {
+          event.preventDefault();
+          els.settingsSearch.value = "";
+          filterSettings();
+        }
+      });
+    }
     els.settingsRoot.addEventListener("click", (event) => {
       const external = event.target.closest("[data-external-url]");
       if (external) {
@@ -2487,6 +2558,7 @@
     // Zoom controls
     els.zoomOut.addEventListener("click", () => zoomStep(-1));
     els.zoomIn.addEventListener("click", () => zoomStep(1));
+    els.zoomReset.addEventListener("click", () => resetZoom());
 
     const toggleSetting = (key) => {
       state.settings[key] = !state.settings[key];

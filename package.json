@@ -2,6 +2,7 @@
   "name": "zeit",
   "private": true,
   "version": "0.1.0",
+  "license": "SEE LICENSE IN LICENSE",
   "description": "A calm clock, calendar, and weather desktop app built with Tauri and Rust.",
   "scripts": {
     "dev": "node scripts/dev-server.mjs",

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="Zeit — a calm clock, calendar, and weather app.">
+  <meta name="description" content="Zeit â€” a calm clock, calendar, and weather app.">
   <title>Zeit</title>
   <link rel="icon" id="favicon" type="image/png" href="assets/brand/zeitclocklight.png">
   <link rel="stylesheet" href="css/styles.css">
@@ -38,7 +38,7 @@
           <p class="welcome__text">Type your town or city to set up your weather and home location.</p>
           <form class="welcome__form" id="welcomeForm" novalidate>
             <div class="welcome__search">
-              <input class="input" type="search" id="welcomeSearch" placeholder="Type your town or city…" maxlength="80" autocomplete="off" aria-label="Your town or city">
+              <input class="input" type="search" id="welcomeSearch" placeholder="Type your town or cityâ€¦" maxlength="80" autocomplete="off" aria-label="Your town or city">
               <button class="btn btn--primary" type="submit" id="welcomeSearchBtn">Search</button>
             </div>
             <p class="form-hint" id="welcomeMessage" aria-live="polite"></p>
@@ -73,7 +73,7 @@
               <div class="weather-meta" id="weatherMeta"></div>
             </div>
             <div class="weather-status">
-              <span id="weatherStatus">Starting up…</span>
+              <span id="weatherStatus">Starting upâ€¦</span>
               <button class="status-refresh" type="button" id="weatherRefresh" aria-label="Refresh weather" title="Refresh weather (R)">
                 <span class="icon" data-icon="refresh-cw" aria-hidden="true"></span>
               </button>
@@ -85,7 +85,7 @@
       <!-- Clock -->
       <section class="view view--clock" id="view-clock" data-view="clock" aria-label="Clock" hidden>
         <div class="clock-content">
-          <section class="clock-card surface" aria-label="Local time and focus timer">
+          <section class="clock-card" aria-label="Local time and focus timer">
             <div class="analog" id="analogClock" aria-hidden="true">
               <svg viewBox="0 0 240 240" class="analog-svg" id="analogSvg" focusable="false">
                 <circle cx="120" cy="120" r="113" class="analog-ring"></circle>
@@ -136,7 +136,7 @@
       <!-- Calendar -->
       <section class="view view--calendar" id="view-calendar" data-view="calendar" aria-label="Calendar" hidden>
         <div class="calendar-layout">
-          <section class="calendar-panel surface" aria-labelledby="calendarTitle">
+          <section class="calendar-panel" aria-labelledby="calendarTitle">
             <header class="calendar-head">
               <div>
                 <div class="readout-label">Calendar</div>
@@ -156,7 +156,7 @@
             <div class="calendar-grid" id="calendarGrid" role="group" aria-label="Days of the month"></div>
           </section>
 
-          <aside class="agenda surface" aria-labelledby="agendaDate">
+          <aside class="agenda" aria-labelledby="agendaDate">
             <div class="agenda-head">
               <div class="readout-label" id="agendaEyebrow">Selected day</div>
               <h2 class="agenda-date" id="agendaDate"></h2>
@@ -179,213 +179,281 @@
         </div>
       </section>
 
-      <!-- Settings (a full page, reached from the gear or Ctrl+,) -->
+      <!-- Settings -->
       <section class="view view--settings" id="view-settings" data-view="settings" aria-label="Settings" hidden>
+        <div class="settings-tabs" role="tablist" aria-label="Settings sections">
+          <button class="settings-tab is-active" type="button" role="tab" aria-selected="true" data-settings-tab="appearance">Appearance</button>
+          <button class="settings-tab" type="button" role="tab" aria-selected="false" data-settings-tab="clock">Clock</button>
+          <button class="settings-tab" type="button" role="tab" aria-selected="false" data-settings-tab="home">Home</button>
+          <button class="settings-tab" type="button" role="tab" aria-selected="false" data-settings-tab="weather">Weather</button>
+          <button class="settings-tab" type="button" role="tab" aria-selected="false" data-settings-tab="location">Location</button>
+          <button class="settings-tab" type="button" role="tab" aria-selected="false" data-settings-tab="about">About</button>
+        </div>
+
         <div class="settings-page">
-          <header class="settings-page__head">
-            <div>
-              <div class="readout-label">Preferences</div>
-              <h1 class="settings-page__title">Settings</h1>
-            </div>
-            <button class="btn btn--ghost btn--small" type="button" id="settingsDone">Done</button>
+          <header class="settings-header">
+            <h1 class="settings-title">Settings</h1>
+            <label class="settings-search" for="settingsSearch">
+              <span class="icon" data-icon="search" aria-hidden="true"></span>
+              <input class="settings-search__input" type="search" id="settingsSearch" placeholder="Search settings…" autocomplete="off" aria-label="Search settings">
+            </label>
+            <button class="pill-btn settings-done" type="button" id="settingsDone">Done</button>
           </header>
 
-          <div class="settings-columns">
-            <div class="settings-col">
-              <section class="settings-block surface" aria-labelledby="settingsAppearance">
-                <h2 class="settings-block__title" id="settingsAppearance">Appearance</h2>
-                <div class="setting-row">
-                  <div class="setting-name">Theme</div>
-                  <div class="segmented" role="radiogroup" aria-label="Theme" data-setting="theme">
-                    <button class="segment" type="button" role="radio" aria-checked="true" data-value="dark">
-                      <span class="icon" data-icon="moon" aria-hidden="true"></span>Dark
-                    </button>
-                    <button class="segment" type="button" role="radio" aria-checked="false" data-value="light">
-                      <span class="icon" data-icon="sun" aria-hidden="true"></span>Light
-                    </button>
-                    <button class="segment" type="button" role="radio" aria-checked="false" data-value="system">
-                      <span class="icon" data-icon="monitor" aria-hidden="true"></span>System
-                    </button>
-                  </div>
-                </div>
-                <div class="setting-row">
-                  <div class="setting-name">Accent</div>
-                  <div class="accent-picker">
-                    <input class="accent-picker__well" type="color" id="accentPicker" value="#E7B877" aria-label="Pick accent color" title="Pick accent color">
-                    <input class="input input--hex" type="text" id="accentHex" value="#E7B877" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Accent hex color" placeholder="#E7B877">
-                  </div>
-                </div>
-                <div class="settings-grid settings-grid--spaced">
-                  <div class="setting-field">
-                    <span class="setting-field__label" id="uiScaleLabel">Interface size</span>
-                    <div class="segmented segmented--fill" role="radiogroup" aria-labelledby="uiScaleLabel" data-setting="uiScale">
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="compact">Compact</button>
-                      <button class="segment" type="button" role="radio" aria-checked="true" data-value="default">Default</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="large">Large</button>
-                    </div>
-                  </div>
-                  <div class="setting-field">
-                    <span class="setting-field__label" id="cornerStyleLabel">Corners</span>
-                    <div class="segmented segmented--fill" role="radiogroup" aria-labelledby="cornerStyleLabel" data-setting="cornerStyle">
-                      <button class="segment" type="button" role="radio" aria-checked="true" data-value="rounded">Rounded</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="soft">Soft</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="square">Square</button>
-                    </div>
-                  </div>
-                </div>
-                <div class="setting-row">
-                  <div class="setting-name">Zoom</div>
-                  <div class="zoom-control" role="group" aria-label="App zoom">
-                    <button class="zoom-btn" type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out (Ctrl+-)">−</button>
-                    <span class="zoom-value" id="zoomValue">100%</span>
-                    <button class="zoom-btn" type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in (Ctrl+=)">+</button>
-                  </div>
-                </div>
-                <div class="setting-row">
-                  <div class="setting-name">Keep Zeit on top</div>
-                  <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Keep Zeit on top" id="alwaysOnTopSwitch"></button>
-                </div>
-              </section>
+          <div class="settings-groups">
+            <section class="settings-group" data-settings-group="appearance" aria-labelledby="settingsAppearance">
+              <h2 class="settings-group__label" id="settingsAppearance"><span class="icon" data-icon="sun" aria-hidden="true"></span>Appearance</h2>
 
-              <section class="settings-block surface" aria-labelledby="settingsClock">
-                <h2 class="settings-block__title" id="settingsClock">Clock &amp; date</h2>
-                <div class="settings-grid">
-                  <div class="setting-field">
-                    <span class="setting-field__label" id="clockWeightLabel">Clock weight</span>
-                    <div class="segmented segmented--fill" role="radiogroup" aria-labelledby="clockWeightLabel" data-setting="clockWeight">
-                      <button class="segment" type="button" role="radio" aria-checked="true" data-value="200">Thin</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="300">Light</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="400">Regular</button>
-                    </div>
-                  </div>
-                  <div class="setting-field">
-                    <span class="setting-field__label" id="clockFormatLabel">Clock format</span>
-                    <div class="segmented segmented--fill" role="radiogroup" aria-labelledby="clockFormatLabel" data-setting="clockFormat">
-                      <button class="segment" type="button" role="radio" aria-checked="true" data-value="24">24-hour</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="12">12-hour</button>
-                    </div>
-                  </div>
-                  <div class="setting-field">
-                    <span class="setting-field__label" id="dateOrderLabel">Date order</span>
-                    <div class="segmented segmented--fill" role="radiogroup" aria-labelledby="dateOrderLabel" data-setting="dateOrder">
-                      <button class="segment" type="button" role="radio" aria-checked="true" data-value="mdy">Month day</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="dmy">Day month</button>
-                    </div>
-                  </div>
-                  <div class="setting-field">
-                    <span class="setting-field__label" id="weekStartLabel">Week starts on</span>
-                    <div class="segmented segmented--fill" role="radiogroup" aria-labelledby="weekStartLabel" data-setting="weekStart">
-                      <button class="segment" type="button" role="radio" aria-checked="true" data-value="monday">Monday</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="sunday">Sunday</button>
-                    </div>
-                  </div>
-                  <div class="setting-field">
-                    <span class="setting-field__label" id="startViewLabel">Open on start</span>
-                    <div class="segmented segmented--fill" role="radiogroup" aria-labelledby="startViewLabel" data-setting="startView">
-                      <button class="segment" type="button" role="radio" aria-checked="true" data-value="weather">Weather</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="clock">Clock</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="calendar">Calendar</button>
-                    </div>
-                  </div>
-                  <div class="setting-field setting-field--wide">
-                    <div>
-                      <div class="setting-name">Show seconds</div>
-                      <div class="setting-help">Digital seconds and the analog second hand.</div>
-                    </div>
-                    <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Show seconds" id="showSecondsSwitch"></button>
-                  </div>
-                  <div class="setting-field setting-field--wide">
-                    <div>
-                      <div class="setting-name">Show world clocks</div>
-                      <div class="setting-help">Display the sixteen-city clock strip.</div>
-                    </div>
-                    <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Show world clocks" id="showWorldClocksSwitch"></button>
-                  </div>
+              <div class="setting-row" data-row data-keywords="theme dark light system mode appearance">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Theme</div>
+                  <div class="setting-row__desc">Charcoal, paper light, or follow your system.</div>
                 </div>
-              </section>
+                <div class="segmented" role="radiogroup" aria-label="Theme" data-setting="theme">
+                  <button class="segment" type="button" role="radio" aria-checked="true" data-value="dark">Dark</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="light">Light</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="system">System</button>
+                </div>
+              </div>
 
-              <section class="settings-block surface" aria-labelledby="settingsHome">
-                <h2 class="settings-block__title" id="settingsHome">Home screen</h2>
-                <div class="settings-grid">
-                  <div class="setting-field">
-                    <span class="setting-field__label" id="homeClockSizeLabel">Clock size</span>
-                    <div class="segmented segmented--fill" role="radiogroup" aria-labelledby="homeClockSizeLabel" data-setting="homeClockSize">
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="small">Small</button>
-                      <button class="segment" type="button" role="radio" aria-checked="true" data-value="medium">Medium</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="large">Large</button>
-                    </div>
-                  </div>
-                  <div class="setting-field">
-                    <span class="setting-field__label" id="weatherIconSizeLabel">Weather icons</span>
-                    <div class="segmented segmented--fill" role="radiogroup" aria-labelledby="weatherIconSizeLabel" data-setting="weatherIconSize">
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="small">Small</button>
-                      <button class="segment" type="button" role="radio" aria-checked="true" data-value="medium">Medium</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="large">Large</button>
-                    </div>
-                  </div>
-                  <div class="setting-field setting-field--wide">
-                    <div>
-                      <div class="setting-name">Show weather details</div>
-                      <div class="setting-help">Feels like, humidity, wind and rain under the location.</div>
-                    </div>
-                    <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Show weather details" id="showWeatherMetaSwitch"></button>
-                  </div>
-                  <div class="setting-field setting-field--wide">
-                    <div>
-                      <div class="setting-name">Show update status</div>
-                      <div class="setting-help">The last-updated line and manual refresh control.</div>
-                    </div>
-                    <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Show update status" id="showWeatherStatusSwitch"></button>
-                  </div>
+              <div class="setting-row" data-row data-keywords="accent colour color hex picker appearance">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Accent colour</div>
+                  <div class="setting-row__desc">Pick any hex colour for active pills, rings and highlights.</div>
                 </div>
-              </section>
-            </div>
+                <div class="accent-picker">
+                  <input class="accent-picker__well" type="color" id="accentPicker" value="#E7B877" aria-label="Pick accent color" title="Pick accent color">
+                  <input class="input input--hex" type="text" id="accentHex" value="#E7B877" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Accent hex color" placeholder="#E7B877">
+                </div>
+              </div>
 
-            <div class="settings-col">
-              <section class="settings-block surface" aria-labelledby="settingsWeather">
-                <h2 class="settings-block__title" id="settingsWeather">Units &amp; weather</h2>
-                <div class="settings-grid">
-                  <div class="setting-field">
-                    <span class="setting-field__label" id="tempUnitLabel">Temperature</span>
-                    <div class="segmented segmented--fill" role="radiogroup" aria-labelledby="tempUnitLabel" data-setting="tempUnit">
-                      <button class="segment" type="button" role="radio" aria-checked="true" data-value="c">Celsius °C</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="f">Fahrenheit °F</button>
-                    </div>
-                  </div>
-                  <div class="setting-field">
-                    <span class="setting-field__label" id="windUnitLabel">Wind speed</span>
-                    <div class="segmented segmented--fill" role="radiogroup" aria-labelledby="windUnitLabel" data-setting="windUnit">
-                      <button class="segment" type="button" role="radio" aria-checked="true" data-value="kmh">km/h</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="mph">mph</button>
-                    </div>
-                  </div>
-                  <div class="setting-field setting-field--wide">
-                    <div>
-                      <div class="setting-name">Auto-refresh</div>
-                      <div class="setting-help">Update the forecast while Zeit is open.</div>
-                    </div>
-                    <div class="segmented" role="radiogroup" aria-labelledby="refreshLabel" data-setting="refreshMinutes">
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="off">Off</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="15">15 min</button>
-                      <button class="segment" type="button" role="radio" aria-checked="true" data-value="30">30 min</button>
-                      <button class="segment" type="button" role="radio" aria-checked="false" data-value="60">60 min</button>
-                    </div>
-                    <span class="sr-only" id="refreshLabel">Auto-refresh forecast</span>
-                  </div>
+              <div class="setting-row" data-row data-keywords="corner radius corners rounded soft square edges appearance">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Corner radius</div>
+                  <div class="setting-row__desc">Rounded, soft or square edges across panels and controls.</div>
                 </div>
-              </section>
+                <div class="segmented" role="radiogroup" aria-label="Corner radius" data-setting="cornerStyle">
+                  <button class="segment" type="button" role="radio" aria-checked="true" data-value="rounded">Rounded</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="soft">Soft</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="square">Square</button>
+                </div>
+              </div>
 
-              <section class="settings-block surface" aria-labelledby="settingsLocation">
-                <h2 class="settings-block__title" id="settingsLocation">Weather location</h2>
-                <div class="location-current">
-                  <span class="location-current__icon"><span class="icon" data-icon="map-pin" aria-hidden="true"></span></span>
-                  <div class="location-current__text">
-                    <div class="location-current__label" id="locationCurrentLabel">Charleville, QLD</div>
-                    <div class="location-current__sub" id="locationCurrentSub">Default location</div>
-                  </div>
-                  <button class="text-btn" type="button" id="locationReset">Reset</button>
+              <div class="setting-row" data-row data-keywords="interface size density ui scale compact default large appearance">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Interface size</div>
+                  <div class="setting-row__desc">Scale text and spacing across the whole app.</div>
                 </div>
-                <form class="location-search" id="locationForm" novalidate>
+                <div class="segmented" role="radiogroup" aria-label="Interface size" data-setting="uiScale">
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="compact">Compact</button>
+                  <button class="segment" type="button" role="radio" aria-checked="true" data-value="default">Default</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="large">Large</button>
+                </div>
+              </div>
+
+              <div class="setting-row" data-row data-keywords="interface zoom scale ctrl plus minus reset appearance">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Interface zoom</div>
+                  <div class="setting-row__desc">Ctrl + / Ctrl − / Ctrl 0</div>
+                </div>
+                <div class="zoom-control" role="group" aria-label="App zoom">
+                  <button class="zoom-icon-btn" type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out (Ctrl+-)">
+                    <span class="icon" data-icon="zoom-out" aria-hidden="true"></span>
+                  </button>
+                  <span class="zoom-value" id="zoomValue">100%</span>
+                  <button class="zoom-icon-btn" type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in (Ctrl+=)">
+                    <span class="icon" data-icon="zoom-in" aria-hidden="true"></span>
+                  </button>
+                  <button class="pill-btn" type="button" id="zoomReset" title="Reset zoom (Ctrl+0)">Reset</button>
+                </div>
+              </div>
+
+              <div class="setting-row" data-row data-keywords="keep on top always pin window appearance">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Keep Zeit on top</div>
+                  <div class="setting-row__desc">Stay visible above other windows.</div>
+                </div>
+                <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Keep Zeit on top" id="alwaysOnTopSwitch"></button>
+              </div>
+            </section>
+
+            <section class="settings-group" data-settings-group="clock" aria-labelledby="settingsClock" hidden>
+              <h2 class="settings-group__label" id="settingsClock"><span class="icon" data-icon="clock" aria-hidden="true"></span>Clock &amp; date</h2>
+
+              <div class="setting-row" data-row data-keywords="clock weight thin light regular stroke font clock">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Clock weight</div>
+                  <div class="setting-row__desc">Stroke thickness for the large home and clock readouts.</div>
+                </div>
+                <div class="segmented" role="radiogroup" aria-label="Clock weight" data-setting="clockWeight">
+                  <button class="segment" type="button" role="radio" aria-checked="true" data-value="200">Thin</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="300">Light</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="400">Regular</button>
+                </div>
+              </div>
+
+              <div class="setting-row" data-row data-keywords="clock format 24 hour 12 am pm clock">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Clock format</div>
+                  <div class="setting-row__desc">24-hour or 12-hour with an AM/PM suffix.</div>
+                </div>
+                <div class="segmented" role="radiogroup" aria-label="Clock format" data-setting="clockFormat">
+                  <button class="segment" type="button" role="radio" aria-checked="true" data-value="24">24-hour</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="12">12-hour</button>
+                </div>
+              </div>
+
+              <div class="setting-row" data-row data-keywords="date order month day format clock">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Date order</div>
+                  <div class="setting-row__desc">Month day or day month on the home screen and agenda.</div>
+                </div>
+                <div class="segmented" role="radiogroup" aria-label="Date order" data-setting="dateOrder">
+                  <button class="segment" type="button" role="radio" aria-checked="true" data-value="mdy">Month day</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="dmy">Day month</button>
+                </div>
+              </div>
+
+              <div class="setting-row" data-row data-keywords="week starts monday sunday first day calendar clock">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Week starts on</div>
+                  <div class="setting-row__desc">First column of the calendar grid.</div>
+                </div>
+                <div class="segmented" role="radiogroup" aria-label="Week starts on" data-setting="weekStart">
+                  <button class="segment" type="button" role="radio" aria-checked="true" data-value="monday">Monday</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="sunday">Sunday</button>
+                </div>
+              </div>
+
+              <div class="setting-row" data-row data-keywords="open on start startup start screen launch weather clock calendar">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Open on start</div>
+                  <div class="setting-row__desc">Screen shown when Zeit launches.</div>
+                </div>
+                <div class="segmented" role="radiogroup" aria-label="Open on start" data-setting="startView">
+                  <button class="segment" type="button" role="radio" aria-checked="true" data-value="weather">Weather</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="clock">Clock</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="calendar">Calendar</button>
+                </div>
+              </div>
+
+              <div class="setting-row" data-row data-keywords="show seconds second hand digital clock">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Show seconds</div>
+                  <div class="setting-row__desc">Digital seconds and the analog second hand.</div>
+                </div>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Show seconds" id="showSecondsSwitch"></button>
+              </div>
+
+              <div class="setting-row" data-row data-keywords="world clocks timezones cities strip clock">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Show world clocks</div>
+                  <div class="setting-row__desc">The sixteen-city clock strip on the Clock page.</div>
+                </div>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Show world clocks" id="showWorldClocksSwitch"></button>
+              </div>
+            </section>
+
+            <section class="settings-group" data-settings-group="home" aria-labelledby="settingsHome" hidden>
+              <h2 class="settings-group__label" id="settingsHome"><span class="icon" data-icon="cloud-sun" aria-hidden="true"></span>Home screen</h2>
+
+              <div class="setting-row" data-row data-keywords="home clock size small medium large weather home">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Clock size</div>
+                  <div class="setting-row__desc">Size of the large clock on the home screen.</div>
+                </div>
+                <div class="segmented" role="radiogroup" aria-label="Home clock size" data-setting="homeClockSize">
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="small">Small</button>
+                  <button class="segment" type="button" role="radio" aria-checked="true" data-value="medium">Medium</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="large">Large</button>
+                </div>
+              </div>
+
+              <div class="setting-row" data-row data-keywords="weather icons size glyphs forecast home">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Weather icons</div>
+                  <div class="setting-row__desc">Size of the five-day forecast glyphs.</div>
+                </div>
+                <div class="segmented" role="radiogroup" aria-label="Weather icon size" data-setting="weatherIconSize">
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="small">Small</button>
+                  <button class="segment" type="button" role="radio" aria-checked="true" data-value="medium">Medium</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="large">Large</button>
+                </div>
+              </div>
+
+              <div class="setting-row" data-row data-keywords="show weather details humidity wind feels like rain home">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Show weather details</div>
+                  <div class="setting-row__desc">Feels like, humidity, wind and rain under the location.</div>
+                </div>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Show weather details" id="showWeatherMetaSwitch"></button>
+              </div>
+
+              <div class="setting-row" data-row data-keywords="show update status refresh updated open meteo home">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Show update status</div>
+                  <div class="setting-row__desc">The “Updated … · Open-Meteo” line and refresh button.</div>
+                </div>
+                <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Show update status" id="showWeatherStatusSwitch"></button>
+              </div>
+            </section>
+
+            <section class="settings-group" data-settings-group="weather" aria-labelledby="settingsWeather" hidden>
+              <h2 class="settings-group__label" id="settingsWeather"><span class="icon" data-icon="cloud-rain" aria-hidden="true"></span>Units &amp; weather</h2>
+
+              <div class="setting-row" data-row data-keywords="temperature celsius fahrenheit units weather">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Temperature</div>
+                  <div class="setting-row__desc">Celsius or Fahrenheit for every forecast and detail.</div>
+                </div>
+                <div class="segmented" role="radiogroup" aria-label="Temperature" data-setting="tempUnit">
+                  <button class="segment" type="button" role="radio" aria-checked="true" data-value="c">Celsius °C</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="f">Fahrenheit °F</button>
+                </div>
+              </div>
+
+              <div class="setting-row" data-row data-keywords="wind speed kmh mph units weather">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Wind speed</div>
+                  <div class="setting-row__desc">km/h or mph for the wind reading.</div>
+                </div>
+                <div class="segmented" role="radiogroup" aria-label="Wind speed" data-setting="windUnit">
+                  <button class="segment" type="button" role="radio" aria-checked="true" data-value="kmh">km/h</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="mph">mph</button>
+                </div>
+              </div>
+
+              <div class="setting-row" data-row data-keywords="auto refresh forecast interval off 15 30 60 weather">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Auto-refresh</div>
+                  <div class="setting-row__desc">Update the forecast in the background while Zeit is open.</div>
+                </div>
+                <div class="segmented" role="radiogroup" aria-label="Auto-refresh forecast" data-setting="refreshMinutes">
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="off">Off</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="15">15 min</button>
+                  <button class="segment" type="button" role="radio" aria-checked="true" data-value="30">30 min</button>
+                  <button class="segment" type="button" role="radio" aria-checked="false" data-value="60">60 min</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="settings-group" data-settings-group="location" aria-labelledby="settingsLocation" hidden>
+              <h2 class="settings-group__label" id="settingsLocation"><span class="icon" data-icon="map-pin" aria-hidden="true"></span>Location</h2>
+
+              <div class="setting-row" data-row data-keywords="weather location city town reset home">
+                <div class="setting-row__text">
+                  <div class="setting-row__title" id="locationCurrentLabel">Charleville, QLD</div>
+                  <div class="setting-row__desc" id="locationCurrentSub">Default location</div>
+                </div>
+                <button class="pill-btn" type="button" id="locationReset">Reset</button>
+              </div>
+
+              <div class="setting-row setting-row--stack" data-row data-keywords="change location search town city city geocode weather">
+                <div class="setting-row__text">
+                  <div class="setting-row__title">Change location</div>
+                  <div class="setting-row__desc">Search for a town or city to update the forecast.</div>
+                </div>
+                <form class="location-search location-search--settings" id="locationForm" novalidate>
                   <input class="input" type="search" id="locationSearch" placeholder="Search for a city…" maxlength="80" autocomplete="off" aria-label="Search for a city">
                   <button class="icon-btn location-search__btn" type="submit" id="locationSearchBtn" aria-label="Search for a city" title="Search">
                     <span class="icon" data-icon="search" aria-hidden="true"></span>
@@ -393,23 +461,29 @@
                 </form>
                 <p class="form-hint" id="locationMessage" aria-live="polite"></p>
                 <ul class="location-results" id="locationResults" aria-label="Location results"></ul>
-              </section>
+              </div>
+            </section>
 
-              <section class="settings-block surface" aria-labelledby="settingsAbout">
-                <h2 class="settings-block__title" id="settingsAbout">About Zeit</h2>
-                <div class="about-brand">
-                  <img src="assets/brand/zeitclocklight.png" alt="" class="theme-logo" id="aboutLogo">
-                  <span class="about-version" id="aboutVersion">Version 0.1.0</span>
+            <section class="settings-group" data-settings-group="about" aria-labelledby="settingsAbout" hidden>
+              <h2 class="settings-group__label" id="settingsAbout"><span class="icon" data-icon="settings" aria-hidden="true"></span>About</h2>
+              <div class="setting-row setting-row--about" data-row data-keywords="about github zeax version license credits">
+                <div class="about-block">
+                  <div class="about-brand">
+                    <img src="assets/brand/zeitclocklight.png" alt="" class="theme-logo" id="aboutLogo">
+                    <span class="about-version" id="aboutVersion">Version 0.1.0</span>
+                  </div>
+                  <p class="about-text">Clock, calendar, and weather in one window. Flat, fast, and private — built with Tauri 2 and Rust.</p>
+                  <div class="about-links">
+                    <button class="about-link" type="button" data-external-url="https://github.com/Yzedeka/Zeit">GitHub</button>
+                    <button class="about-link" type="button" data-external-url="https://zeax.org">Zeax, ORG Site</button>
+                  </div>
+                  <p class="about-text about-credits">Weather by Open-Meteo · Icons by Lucide and Bootstrap Icons · Type set in Inter · Source-available under ZSAL v1</p>
                 </div>
-                <p class="about-text">Clock, calendar, and weather in one window. Built with Tauri and Rust.</p>
-                <div class="about-links">
-                  <button class="about-link" type="button" data-external-url="https://github.com/Yzedeka/Zeit">GitHub</button>
-                  <button class="about-link" type="button" data-external-url="https://zeax.org">Zeax, ORG Site</button>
-                </div>
-                <p class="about-text about-credits">Weather by Open-Meteo · Icons by Lucide and Bootstrap Icons · Type set in Inter.</p>
-              </section>
-            </div>
+              </div>
+            </section>
           </div>
+
+          <p class="settings-empty" id="settingsEmpty" hidden>No settings found. Try a different search.</p>
         </div>
       </section>
     </main>

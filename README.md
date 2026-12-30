@@ -114,23 +114,29 @@ desktop app uses the Rust backend for everything.
 
 - **First-run Welcome**: plain clock mark, one town search field, up to six matching places with region
   and country. No dock, no shortcuts until a town is selected. Preferences can be changed later in
-  Settings → Weather location.
+  Settings → Location.
 - **Weather / home**: large Inter clock with configurable weight/size, two-line date, five-day
   forecast with solid weather glyphs and a day selector, location button, inline details, optional
   update/refresh line (hidden by default). Clicking the location opens Settings focused on the city
   search. Clicking a day underlines it and updates the inline details — no dialogs anywhere.
-- **Clock**: flat card with analog dial, spaced digital time (`05 30 00`), date, IANA timezone + UTC
-  offset, and the focus block. No 5/15/25-min preset buttons — click the counter to type a length,
-  Start/Pause, reset icon, progress line while active, soft three-note chime and completion toast.
-  Below the card, 16 world clocks: London, New York, Tokyo, Sydney, Los Angeles, Mexico City,
-  São Paulo, Paris, Cairo, Nairobi, Dubai, Mumbai, Dhaka, Bangkok, Singapore and Auckland.
+- **Clock**: borderless, background-free clock block with analog dial, spaced digital time
+  (`05 30 00`), date, IANA timezone + UTC offset, and the focus timer. No 5/15/25-min preset
+  buttons — click the counter to type a length, Start/Pause, reset icon, progress line while
+  active, soft three-note chime and completion toast. Below it, 16 world clocks: London, New York,
+  Tokyo, Sydney, Los Angeles, Mexico City, São Paulo, Paris, Cairo, Nairobi, Dubai, Mumbai, Dhaka,
+  Bangkok, Singapore and Auckland.
 - **Calendar**: month navigation (borderless arrows + plain Today), weekday row, neutral selected
-  cell with accent circle, event dots, agenda column and add form. Empty days show nothing — no
-  “No events” copy, no all-day hint text. All-day events simply have a blank time column.
-- **Settings**: full page like Calendar, reached by the gear, `4`, or `Ctrl+,`, with a Done button and
-  `Esc` to return. Dark/light/system theme, hex accent picker, compact/default/large UI scale,
-  rounded/soft/square corners, zoom stepper, keep-on-top, clock/date options, home-screen density,
-  units, auto-refresh, location search with reset, and About links.
+  cell with accent circle, event dots, agenda column and add form, all sitting directly on the dark
+  background with no card fills or outlines. Empty days show nothing — no “No events” copy, no
+  all-day hint text. All-day events simply have a blank time column.
+- **Settings**: full page, reached by the gear, `4`, or `Ctrl+,`, laid out like a compact control
+  panel: horizontal category tabs (Appearance, Clock, Home, Weather, Location, About) across the
+  top with an accent underline on the active tab, centered title and search field, then flat
+  label-and-description rows with controls on the right and no card panels. A Done pill (or `Esc`)
+  returns to the previous view. Includes dark/light/system theme, hex accent picker,
+  compact/default/large UI scale, rounded/soft/square corners, zoom stepper, keep-on-top,
+  clock/date options, home-screen density, units, auto-refresh, location search with reset, and
+  About links.
 - **Transparent dock**: the bottom bar has no background and overlays the stage (`position: absolute;
   background: transparent`). Pages reserve bottom padding so content scrolls behind the icons.
 - **Branding**: the supplied wordmark is used in the title bar; the About panel, Welcome page, favicon
@@ -145,7 +151,7 @@ desktop app uses the Rust backend for everything.
 | Accent | Native colour picker + `#RRGGBB` field. 3-digit shorthand expands; invalid input reverts with a hint. A derived accessible `--accent-text` keeps lines and labels readable on light/dark themes. |
 | Interface size | Compact (15 px root), Default (16 px), Large (17 px). |
 | Corners | Rounded (10/6/5 px), Soft (6/4/3 px), Square (2 px). |
-| Zoom | 75 / 100 / 125 / 150 / 175 / 200%; stepper in Settings, shortcuts `Ctrl+=` / `Ctrl+-` / `Ctrl+0`. |
+| Zoom | 75 / 100 / 125 / 150 / 175 / 200%; stepper and Reset button in Settings, shortcuts `Ctrl+=` / `Ctrl+-` / `Ctrl+0`. |
 | Clock weight | Thin 200, Light 300, Regular 400 — applies to the large home and clock readouts. |
 | Clock format | 24-hour or 12-hour with a smaller AM/PM suffix. |
 | Date order | Month day (`Wednesday, December 30 2026`) or Day month (`Wednesday, 30 December 2026`). |
@@ -159,7 +165,7 @@ desktop app uses the Rust backend for everything.
 | Show update status | Shows/hides the “Updated … · Open-Meteo” line and refresh button (hidden by default). |
 | Temperature / Wind | °C/°F and km/h/mph. |
 | Auto-refresh | Off / 15 / 30 / 60 minutes while Zeit is open and visible. |
-| Weather location | Icon-only city search, result list, Reset to Charleville, QLD. |
+| Location | Icon-only city search, result list, Reset to Charleville, QLD. |
 | Keep Zeit on top | Pins the window above others. |
 
 ### Keyboard shortcuts
@@ -305,7 +311,8 @@ THIRD_PARTY_NOTICES.md    asset sources and licences
 
 ## License
 
-MIT © 2026 Zeax. See [LICENSE](LICENSE). Third-party notices and licence locations are in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Weather data by Open-Meteo; interface icons by
-Lucide (ISC); weather glyphs by Bootstrap Icons (MIT); typeface Inter (SIL OFL 1.1). Logos and
-branding are Zeax's own assets.
+Source-available under the **ZEAX SOURCE-AVAILABLE LICENSE v1 (ZSAL v1)** — Copyright © 2026
+Jet Arndt / Zeax, ORG. See [LICENSE](LICENSE) for the full terms. Third-party notices and licence
+locations are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Weather data by Open-Meteo;
+interface icons by Lucide (ISC); weather glyphs by Bootstrap Icons (MIT); typeface Inter
+(SIL OFL 1.1). Logos and branding are Zeax's own assets.
